@@ -8,7 +8,20 @@
 - [agrlovehc](https://github.com/agrlovehc)
 - 第五位成员待补充
 
-## 建议分工
+## 当前开发任务
+
+每位成员先接受仓库邀请，再点对应教程，完成第 1 节后将第 2 节整段复制给 Codex。组长 jin-tian666 负责审核和集成。下表记录任务安排，实际贡献以代码和评审记录为准。
+
+|成员|GitHub 任务|开发分支|操作指南|
+|---|---|---|---|
+|qdjia|[#1 统计 Git 代码增删量并生成每日提交热力图](https://github.com/jin-tian666/RepoLens/issues/1)|feature/git-analysis|[提示词与提交教程](docs/team/git-analysis.md)|
+|zmyyy668|[#2 检测重复函数并给出可解释的分支复杂度分级](https://github.com/jin-tian666/RepoLens/issues/2)|feature/ast-analysis|[提示词与提交教程](docs/team/ast-analysis.md)|
+|Agrlovehc|[#3 为离线看板加入深色模式和趋势图交互](https://github.com/jin-tian666/RepoLens/issues/3)|feature/dashboard|[提示词与提交教程](docs/team/dashboard.md)|
+||[#4 实现跨仓库排名稳定性对比与 Markdown 实验报告](https://github.com/jin-tian666/RepoLens/issues/4)|feature/testing|[提示词与提交教程](docs/team/testing.md)|
+
+组长检查每个 PR 的 Files changed、测试记录和提交作者，在本地复现后优先选择 Create a merge commit 保留原提交。看板源码合并后由组长运行 python demo.py 更新离线演示，执行 python verify.py 和 node smoke.cjs 验证。报告中据实补充成员信息和提交链接。
+
+## 早期原型计划（仅供回顾）
 
 名单顺序与以下角色编号无关，组长及实际贡献待确认。
 

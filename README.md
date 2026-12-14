@@ -1,5 +1,7 @@
 # RepoLens
 
+小组开发请先看 [任务分工、Codex 提示词与提交教程](TEAM.md#当前开发任务)。
+
 用 Git 第一父提交历史与 Python AST 识别经常变化且分支较多的文件。适用于中小型 Python 仓库。查看 [离线演示](demo/index.html) 或 [课程报告](report.html) 时请先下载再用浏览器打开。
 
 ## 从零运行
