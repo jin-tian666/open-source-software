@@ -68,4 +68,4 @@ git log -1 --format="%h %an <%ae> %s"
 git push -u origin feature/testing
 ```
 
-[打开分支对比并创建 PR](https://github.com/jin-tian666/RepoLens/compare/main...feature/testing?expand=1)。确认 base 为 main，compare 为 feature/testing。写明功能、运行命令、实测输出、本人完成的检查、AI 辅助范围与已知限制。在正文单独写一行 `Closes #4`。请 jin-tian666 审查合并。后续修复继续提交到本分支，保留 PR 和提交链接作为课程记录。
+[打开分支对比并创建 PR](https://github.com/jin-tian666/RepoLens/compare/main...feature/testing?expand=1)。确认 base 为 main，compare 为 feature/testing。写明功能、运行命令、实测输出、本人完成的检查、AI 辅助范围与已知限制。在正文单独写一行 `Closes #4`。请组长 zmyyy668 审查合并。后续修复继续提交到本分支，保留 PR 和提交链接作为课程记录。

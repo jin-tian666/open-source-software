@@ -2,15 +2,15 @@
 
 ## GitHub 账号名单
 
-- [jin-tian666](https://github.com/jin-tian666)
+- **组长** [zmyyy668](https://github.com/zmyyy668)
+- **仓库所有者** [jin-tian666](https://github.com/jin-tian666)
 - [qdjia](https://github.com/qdjia)
-- [zmyyy668](https://github.com/zmyyy668)
 - [agrlovehc](https://github.com/agrlovehc)
 - 第五位成员待补充
 
 ## 当前开发任务
 
-每位成员先接受仓库邀请，再点对应教程，完成第 1 节后将第 2 节整段复制给 Codex。组长 jin-tian666 负责审核和集成。下表记录任务安排，实际贡献以代码和评审记录为准。
+每位成员先接受仓库邀请，再点对应教程，完成第 1 节后将第 2 节整段复制给 Codex。组长 zmyyy668 负责审核、集成和课程交付。组长本人提交的 PR 由 jin-tian666 交叉审查。下表记录任务安排，实际贡献以代码和评审记录为准。
 
 |成员|GitHub 任务|开发分支|操作指南|
 |---|---|---|---|
