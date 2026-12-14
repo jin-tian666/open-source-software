@@ -21,7 +21,7 @@ td[contenteditable]{height:38px;border:1px solid #c9d5d7}code{font:13px/1.5 Cons
 <tr><td contenteditable>zmyyy668</td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
 <tr><td contenteditable>agrlovehc</td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
 <tr><td contenteditable>待补充</td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr></table>
-<h3>小组 GitHub 仓库</h3><table><tr><td contenteditable></td></tr></table>
+<h3>小组 GitHub 仓库</h3><a href="https://github.com/jin-tian666/RepoLens">https://github.com/jin-tian666/RepoLens</a>
 <p>本版程序与报告由 Codex 辅助生成。小组成员应据实登记独立完成的修改、复核与测试工作。</p>
 </article>
 <article><small>RepoLens　 /　设计与实现　　　　　　　　　02</small>
@@ -33,7 +33,7 @@ td[contenteditable]{height:38px;border:1px solid #c9d5d7}code{font:13px/1.5 Cons
 <tr><td>静态分析</td><td>终点版本源码</td><td>函数限定名、物理行数、分支分数</td></tr>
 <tr><td>窗口统计</td><td>提交涉及的路径</td><td>变更频次、共同变更、排名、秩相关</td></tr>
 <tr><td>持久化与展示</td><td>分窗口统计结果</td><td>SQLite、CSV、JSON、离线 HTML</td></tr></table>
-<p>数据库名称为 qwerty。runs 表使用项目名、终点、目录、请求窗口和基线作为联合主键。相同批次重复生成时替换记录，其他批次保留。file_metrics 视图从 JSON 中展开文件记录，供跨批次查询。</p>
+<p>数据库名称为 qwerty。runs 表使用项目名、终点、目录、请求窗口和基线作为联合主键。各窗口在同一事务中写入，失败时整批回滚。可按批次 ID 只读恢复单窗口看板和表格。file_metrics 视图从 JSON 中展开文件记录，供跨批次查询。</p>
 <h2>3　实现方法</h2>
 <p>程序先固定终点，再沿第一父提交最多读取 N+1 个快照。最早一个只作基线。合并提交与第一父版本比较，避免重复计算分支上的中间步骤。仅统计终点仍存在并可解析的 Python 文件，每个路径在同一提交中最多计一次。至少触及一个入选文件的提交称为有效提交。月度统计按提交者日期分组，窗口内缺失月份补零。</p>
 <p>通过 ast.parse 解析源码。每个函数从 1 分开始，每个条件、循环、条件表达式、异常处理分支和布尔连接符加 1。遍历函数体时跳过嵌套定义，另行统计具名子函数。限定名保留类名及外层函数名。未计入推导式和模式匹配，故该分数仅为控制流复杂度的近似值。</p>
@@ -62,10 +62,10 @@ td[contenteditable]{height:38px;border:1px solid #c9d5d7}code{font:13px/1.5 Cons
 <p><a href="https://github.com/pallets/flask/tree/49943b5a94413a530761350f04e896f76e8d620e/src/flask">pallets/flask　src/flask</a><br><code>49943b5a94413a530761350f04e896f76e8d620e</code></p>
 <p><a href="https://github.com/psf/requests/tree/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests">psf/requests　src/requests</a><br><code>76dfda3dbbe33933fa68700320ad889a3b97aa6a</code></p>
 <table><tr><th>测试</th><th>检查方法</th><th>结果</th></tr>
-<tr><td>单元与集成测试</td><td>嵌套函数、异步函数、并列秩、合并历史、短历史、异常文件、归档等</td><td>11 项通过</td></tr>
+<tr><td>单元与集成测试</td><td>嵌套函数、合并历史、短历史、整批回滚、只读恢复、异常数据校验等</td><td>19 项通过</td></tr>
 <tr><td>逐文件复核</td><td>逐一调用 git rev-list --first-parent --count，与批量日志统计对照</td><td>129 项一致</td></tr>
 <tr><td>浏览器回归</td><td>Chrome 离线加载、六档宽度、文件详情、切换、筛选、下载、对比</td><td>通过</td></tr></table>
-<p>按照 README 下载两个仓库后执行 python demo.py 生成六组数据，再执行 python verify.py 复核路径频次。python -m unittest -v 可在没有样本仓库时验证算法。浏览器测试命令为 node smoke.cjs。</p>
+<p>按照 README 下载两个仓库后执行 python demo.py 生成六组数据，再执行 python verify.py 复核路径频次。python -m unittest -v 可在没有样本仓库时验证算法。执行 python manage.py check 检验指标与发布文件的一致性，执行 node smoke.cjs 验证浏览器交互。</p>
 <h2>6　结论与局限</h2>
 <p>两个项目在样本期内都呈正秩相关。较长窗口保留了短期内变更较少但曾频繁调整的文件。若审查时间仅够覆盖一个文件，可优先阅读 Flask 的 app.py 和 Requests 的 models.py，再结合近期提交判断具体函数。</p>
 <p>三个窗口相互嵌套，项目覆盖的日历时间不同，不能将六组观测视为独立样本。按终点路径筛选会遗漏已删除文件及改名前历史；按第一父提交统计的署名可能集中于合并者。文件规模也可能同时影响两项指标。后续可按规模分层，逐版本匹配函数，并使用独立缺陷记录检验排序价值。</p>
