@@ -2,8 +2,7 @@
 import argparse
 import csv
 import json
-import sqlite3
-from contextlib import closing
+from storage import save_batch
 from pathlib import Path
 from sources import source
 from metrics import definitions, snapshot, summarize
@@ -40,19 +39,7 @@ def export(data, out):
 
 
 def archive(data, root):
-    root.mkdir(exist_ok=True, parents=True)
-    with closing(sqlite3.connect(root/'qwerty.sqlite')) as db, db:
-        db.execute('''CREATE TABLE IF NOT EXISTS runs(
-                   project TEXT, head TEXT, prefix TEXT, requested INTEGER, base TEXT, payload TEXT,
-                   PRIMARY KEY(project,head,prefix,requested,base))''')
-        db.execute('INSERT OR REPLACE INTO runs VALUES(?,?,?,?,?,?)',
-                   (*[data[k] for k in ('project','head','prefix','requested','base')],
-                    json.dumps(data, ensure_ascii=False)))
-        db.execute('''CREATE VIEW IF NOT EXISTS file_metrics AS
-                   SELECT project,head,prefix,requested,base,
-                   json_extract(value,'$.path') AS path, json_extract(value,'$.score') AS score,
-                   json_extract(value,'$.edits') AS edits, json_extract(value,'$.peak') AS peak
-                   FROM runs,json_each(payload,'$.files')''')
+    save_batch([data], root)
 
 
 def dashboard(samples, out):
@@ -73,8 +60,8 @@ def experiment(repo, prefix, limits, project, rev='HEAD'):
 
 
 def publish(samples, out):
+    save_batch(samples, out)
     for d in samples:
-        archive(d, out)
         folder = out/d['project']/str(d['requested']) if len(samples)>1 else out
         export(d, folder)
         print(d['project'], d['requested'], d['transitions'], len(d['active']), d['rho'],
